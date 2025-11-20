@@ -63,7 +63,7 @@ const About = () => {
             <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
               <h3 className="text-2xl font-bold text-black mb-4">Mon Parcours</h3>
               <p className="text-gray-700 leading-relaxed">
-                Plus de 3 ans d'expérience dans le développement web et Mobile et la sécurité informatique. 
+                Plus de 3 ans d'expérience dans le développement web/Mobile et la sécurité informatique. 
                 J'ai accompagné des startups et entreprises dans leur transformation digitale, 
                 en créant des solutions robustes et sécurisées.
               </p>

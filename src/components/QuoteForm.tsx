@@ -5,6 +5,7 @@ import { X, Send, User, Mail, Phone, MessageSquare } from 'lucide-react';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
 import { Textarea } from './ui/textarea';
+import emailjs from '@emailjs/browser';
 
 interface QuoteFormProps {
   service: any;
@@ -24,12 +25,35 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ service, isOpen, onClose }) => {
   });
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Devis demandé pour:', service.title, formData);
-    // Ici vous pourriez envoyer les données à votre backend
-    alert('Votre demande de devis a été envoyée ! Nous vous recontacterons sous 24h.');
-    onClose();
+  e.preventDefault();
+
+  const emailData = {
+    service_title: service.title,      // Nom du service (déjà fourni dans props)
+    name: formData.name,
+    email: formData.email,
+    phone: formData.phone,
+    company: formData.company,
+    budget: formData.budget,
+    timeline: formData.timeline,
+    message: formData.message
   };
+
+  emailjs
+    .send(
+      "service_58djk8k",
+    "template_w02qh8k",
+    formData,
+    "BbddV93v4aXzbOWYt"      
+    )
+    .then(() => {
+      alert("Votre demande de devis a été envoyée avec succès !");
+      onClose();
+    })
+    .catch((error) => {
+      console.error("Erreur EmailJS :", error);
+      alert("Une erreur est survenue. Veuillez réessayer.");
+    });
+};
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData(prev => ({

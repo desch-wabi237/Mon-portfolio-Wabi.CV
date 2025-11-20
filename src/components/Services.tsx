@@ -141,14 +141,14 @@ const Services = () => {
             <p className="text-lg mb-6 opacity-90">
               Discutons de votre projet et trouvons ensemble la solution parfaite
             </p>
-            <motion.button
+           {/* <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleStartProject}
               className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-all"
             >
               Commencer maintenant
-            </motion.button>
+            </motion.button>*/}
           </div>
         </motion.div>
       </div>

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, Github, Linkedin } from 'lucide-react';
+import emailjs from 'emailjs-com';
+
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -10,11 +12,25 @@ const Contact = () => {
     message: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Handle form submission here
-  };
+const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  emailjs.send(
+    "service_58djk8k",
+    "template_w02qh8k",
+    formData,
+    "BbddV93v4aXzbOWYt"
+  )
+  .then(() => {
+    alert("Message envoyé avec succès !");
+    setFormData({ name: "", email: "", subject: "", message: "" });
+  })
+  .catch((error) => {
+    console.error("Erreur:", error);
+    alert("Erreur lors de l'envoi du message.");
+  });
+};
+
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
