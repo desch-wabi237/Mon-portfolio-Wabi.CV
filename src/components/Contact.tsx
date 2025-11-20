@@ -47,7 +47,7 @@ const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 
   const socialLinks = [
     { icon: Github, href: "https://github.com/desch-wabi237", label: "GitHub" },
-    { icon: Linkedin, href: "https://www.linkedin.com", label: "LinkedIn" },
+    { icon: Linkedin, href: "www.linkedin.com/in/desch-wabi-753489308", label: "LinkedIn" },
   ];
 
   return (
