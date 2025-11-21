@@ -29,7 +29,7 @@ const FloatingContactButton = () => {
       icon: Linkedin,
       label: 'LinkedIn',
       color: 'bg-blue-600 hover:bg-blue-700',
-      action: () => window.open('www.linkedin.com/in/desch-wabi-753489308', '_blank')
+      action: () => window.open('https://www.linkedin.com/in/desch-wabi-753489308', '_blank')
     },
     {
       icon: Mail,
